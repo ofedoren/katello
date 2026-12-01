@@ -22,13 +22,6 @@ module Katello
       param :organization_id, Integer, :show => false
     end
 
-    def self.before_find_taxonomy_actions
-      # used by RH Cloud to delay the execution of local_find_taxonomy
-      skip_before_action :local_find_taxonomy, :only => LOCAL_FIND_TAXONOMY_ACTIONS
-      yield
-      before_action :local_find_taxonomy, :only => LOCAL_FIND_TAXONOMY_ACTIONS
-    end
-
     def_param_group :resource do
       param :organization, Hash, :required => true, :action_aware => true do
         param :name, String, :required => true
